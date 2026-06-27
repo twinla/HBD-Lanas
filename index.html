@@ -1,0 +1,3140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy 18th Birthday, Lana 🌌</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --void: #000308;
+  --deep: #060d1f;
+  --ink: #0b1530;
+  --mist: rgba(160,180,255,0.07);
+  --starlight: #e8eeff;
+  --rose: #e8779a;
+  --lavender: #a78bfa;
+  --gold: #f5c842;
+  --ice: #93c5fd;
+  --dim: rgba(232,238,255,0.5);
+}
+
+html, body {
+  min-height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--void);
+  color: var(--starlight);
+  font-family: 'Space Mono', monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════
+   INTRO SCREEN
+═══════════════════════════════ */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  overflow: hidden;
+}
+
+/* nebula glow layers behind everything in intro */
+#intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 10%, rgba(80,30,140,0.45) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(180,40,100,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 35% at 80% 70%, rgba(30,60,160,0.25) 0%, transparent 60%),
+    radial-gradient(circle 40% at 50% 50%, rgba(0,0,0,0.95) 0%, rgba(2,1,10,0.75) 35%, transparent 70%),
+    radial-gradient(ellipse 90% 80% at 50% 50%, rgba(4,3,18,0.92) 0%, rgba(2,1,10,0.98) 100%);
+  pointer-events: none;
+  z-index: 0;
+  animation: nebulaPulse 12s ease-in-out infinite;
+}
+
+/* second nebula sweep — warm orange/red near the disk */
+#intro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 25% at 50% 48%, rgba(220,120,30,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 30% at 75% 25%, rgba(100,60,220,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 30% at 25% 60%, rgba(220,80,140,0.14) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+  animation: nebulaPulse 16s ease-in-out infinite reverse;
+}
+
+@keyframes nebulaPulse {
+  0%,100% { opacity: 0.7; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.04); }
+}
+
+#intro.fade-out {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+/* ── CSS STAR PARTICLES in intro ── */
+.intro-star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  pointer-events: none;
+  animation: iStarTwinkle var(--d,3s) ease-in-out infinite;
+  animation-delay: var(--dl,0s);
+  z-index: 1;
+}
+
+#introStars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+@keyframes iStarTwinkle {
+  0%,100% { opacity: var(--lo, 0.15); transform: scale(1); }
+  50%      { opacity: var(--hi, 0.9);  transform: scale(var(--sc,1.5)); }
+}
+
+/* glowing star dots */
+.intro-star.glow {
+  box-shadow: 0 0 4px 1px var(--c, white);
+}
+
+/* ── MILKY WAY band ── */
+.milky-way {
+  position: absolute;
+  width: 140%;
+  height: 35%;
+  left: -20%;
+  top: 30%;
+  background: radial-gradient(ellipse at center,
+    rgba(140,100,255,0.06) 0%,
+    rgba(100,140,255,0.04) 30%,
+    transparent 70%);
+  transform: rotate(-18deg);
+  pointer-events: none;
+  z-index: 1;
+  animation: mwDrift 20s ease-in-out infinite;
+}
+
+@keyframes mwDrift {
+  0%,100% { opacity:0.6; transform: rotate(-18deg) scaleX(1); }
+  50%      { opacity:1;   transform: rotate(-18deg) scaleX(1.06); }
+}
+
+/* ── BLACKHOLE canvas ── */
+.blackhole-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#bh-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── FLOATING PLANETS ── */
+.intro-planet {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  animation: floatPlanet var(--fp-dur, 12s) ease-in-out infinite;
+  animation-delay: var(--fp-dl, 0s);
+}
+
+@keyframes floatPlanet {
+  0%,100% { transform: translateY(0px) rotate(0deg); }
+  50%      { transform: translateY(var(--fp-y, -14px)) rotate(var(--fp-r, 3deg)); }
+}
+
+/* ── PHOTO FRAME in intro ── */
+.intro-photo-wrap {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin-bottom: 36px;
+  z-index: 4;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Animated rings around photo */
+.ring-container {
+  position: absolute;
+  inset: -16px;
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: transparent;
+  animation: spin linear infinite;
+}
+
+.ring-1 {
+  inset: 0;
+  border-width: 1px;
+  border-top-color: rgba(167,139,250,0.7);
+  border-right-color: rgba(167,139,250,0.2);
+  animation-duration: 8s;
+}
+.ring-2 {
+  inset: 14px;
+  border-width: 1px;
+  border-top-color: rgba(232,119,154,0.6);
+  border-left-color: rgba(232,119,154,0.15);
+  animation-duration: 12s;
+  animation-direction: reverse;
+}
+.ring-3 {
+  inset: 28px;
+  border-width: 0.5px;
+  border-bottom-color: rgba(147,197,253,0.5);
+  animation-duration: 18s;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* the circular photo frame */
+.intro-photo-frame {
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(167,139,250,0.4);
+  box-shadow:
+    0 0 20px rgba(167,139,250,0.3),
+    0 0 40px rgba(167,139,250,0.1),
+    inset 0 0 20px rgba(0,0,0,0.5);
+  background: radial-gradient(circle at 40% 38%, #1a0a3c, #04030d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.3s ease;
+}
+
+.intro-photo-frame:active {
+  box-shadow:
+    0 0 30px rgba(167,139,250,0.5),
+    0 0 60px rgba(167,139,250,0.2),
+    inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.intro-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.intro-photo-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.intro-photo-icon {
+  font-size: 1.8rem;
+  opacity: 0.5;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.intro-photo-label {
+  font-size: 0.45rem;
+  letter-spacing: 0.2em;
+  color: rgba(167,139,250,0.4);
+  text-align: center;
+  line-height: 1.5;
+}
+
+#introPhotoInput {
+  display: none;
+}
+
+@keyframes breathe {
+  0%,100% { opacity:0.7; transform:scale(1); }
+  50% { opacity:1; transform:scale(1.12); }
+}
+
+/* LANA NAME in intro */
+.intro-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(3rem, 14vw, 4.5rem);
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  background: linear-gradient(135deg, #a78bfa 0%, #e8779a 40%, #f5c842 80%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s ease-in-out infinite;
+  background-size: 200% 200%;
+  position: relative;
+  z-index: 2;
+  text-shadow: none;
+}
+
+@keyframes shimmer {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.intro-sub {
+  margin-top: 10px;
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  color: var(--dim);
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+}
+
+.open-btn {
+  margin-top: 44px;
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+}
+
+.open-btn .envelope-icon {
+  width: 64px;
+  height: 44px;
+  position: relative;
+}
+
+.env-svg { width: 100%; height: 100%; overflow: visible; }
+
+/* flap animation */
+.env-flap-svg {
+  transform-origin: top center;
+  transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+}
+
+.open-btn:active .env-flap-svg,
+.open-btn.pressed .env-flap-svg {
+  transform: rotateX(160deg) translateY(-4px);
+}
+
+.open-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--lavender);
+  animation: blink 2.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity:0.3; }
+  50% { opacity:1; }
+}
+
+/* ═══════════════════════════════
+   COSMIC NEBULA BACKGROUND
+═══════════════════════════════ */
+#nebula-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 60% at 15% 20%, rgba(80,20,160,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 85% 75%, rgba(180,40,100,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 40% at 50% 90%, rgba(30,60,160,0.07) 0%, transparent 60%);
+  animation: nebulaDrift 25s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaDrift {
+  0%   { opacity:0.6; transform:scale(1) translateX(0); }
+  100% { opacity:1;   transform:scale(1.05) translateX(8px); }
+}
+
+/* Aurora bands across the main page */
+.cosmic-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 15% at 50% 30%, rgba(120,60,220,0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 100% 12% at 50% 65%, rgba(220,80,140,0.03) 0%, transparent 70%);
+  animation: auroraSweep 18s ease-in-out infinite alternate;
+}
+
+@keyframes auroraSweep {
+  0%   { transform:translateY(0) scaleX(1); }
+  100% { transform:translateY(-20px) scaleX(1.03); }
+}
+
+/* ═══════════════════════════════
+   STARFIELD CANVAS
+═══════════════════════════════ */
+#canvas-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════
+   MAIN PAGE
+═══════════════════════════════ */
+#page {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
+  min-height: 100vh;
+  padding: 0 0 60px;
+}
+
+#page.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════
+   HERO BANNER
+═══════════════════════════════ */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 60px 24px 40px;
+  overflow: hidden;
+}
+
+/* aurora glow */
+.aurora {
+  position: absolute;
+  inset: -30px -40px;
+  pointer-events: none;
+}
+
+.aurora-1 {
+  position: absolute;
+  width: 70%;
+  height: 180px;
+  top: 0;
+  left: 15%;
+  background: radial-gradient(ellipse, rgba(167,139,250,0.13) 0%, transparent 70%);
+  animation: drift 9s ease-in-out infinite;
+}
+.aurora-2 {
+  position: absolute;
+  width: 60%;
+  height: 140px;
+  top: 20px;
+  left: 25%;
+  background: radial-gradient(ellipse, rgba(232,119,154,0.09) 0%, transparent 70%);
+  animation: drift 13s ease-in-out infinite reverse;
+}
+
+@keyframes drift {
+  0%,100% { transform: translateX(0) scaleX(1); }
+  50% { transform: translateX(16px) scaleX(1.06); }
+}
+
+.hero-eyebrow {
+  font-size: 0.58rem;
+  letter-spacing: 0.4em;
+  color: var(--lavender);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  opacity: 0.7;
+}
+
+.hero-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(4rem, 18vw, 6rem);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  line-height: 0.9;
+  background: linear-gradient(135deg, #c4b5fd 0%, #f472b6 35%, #f5c842 65%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: shimmer 5s ease-in-out infinite;
+}
+
+.hero-18 {
+  display: block;
+  font-size: clamp(1rem, 5vw, 1.4rem);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 0.3em;
+  margin-top: 6px;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--dim);
+}
+
+.hero-date {
+  margin-top: 18px;
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+/* Planet decoration */
+.hero-planet {
+  position: absolute;
+  right: -10px;
+  top: 20px;
+  width: 80px;
+  height: 80px;
+  opacity: 0.4;
+  animation: floatY 10s ease-in-out infinite;
+}
+
+.hero-planet2 {
+  position: absolute;
+  left: -8px;
+  bottom: 10px;
+  width: 50px;
+  height: 50px;
+  opacity: 0.3;
+  animation: floatY 14s ease-in-out infinite reverse;
+}
+
+@keyframes floatY {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* ═══════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════
+   LETTER CARD
+═══════════════════════════════ */
+.letter-card {
+  margin: 0 16px;
+  border-radius: 16px;
+  border: 0.5px solid rgba(167,139,250,0.2);
+  background: linear-gradient(160deg, rgba(13,8,40,0.95), rgba(4,3,20,0.97));
+  padding: 32px 26px 36px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.letter-card::before {
+  content:'';
+  position: absolute;
+  top:-80px; right:-60px;
+  width:220px; height:220px;
+  background: radial-gradient(circle, rgba(167,139,250,0.12), transparent 65%);
+  pointer-events: none;
+}
+
+.letter-card::after {
+  content:'';
+  position: absolute;
+  bottom:-60px; left:-50px;
+  width:180px; height:180px;
+  background: radial-gradient(circle, rgba(232,119,154,0.09), transparent 65%);
+  pointer-events: none;
+}
+
+/* corner star decorations */
+.corner-stars {
+  position: absolute;
+  top: 14px; left: 14px;
+  display: flex; gap: 4px;
+}
+
+.cs { width:5px; height:5px; border-radius:50%; }
+.cs-1 { background: var(--rose); opacity:0.7; }
+.cs-2 { background: var(--lavender); opacity:0.6; }
+.cs-3 { background: var(--gold); opacity:0.5; }
+
+.corner-stars-r {
+  position: absolute;
+  top: 14px; right: 14px;
+  display: flex; gap: 4px;
+  flex-direction: row-reverse;
+}
+
+/* Letter stamp */
+.letter-stamp {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.stamp-line {
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  color: rgba(245,200,66,0.5);
+  text-transform: uppercase;
+}
+
+.stamp-divider {
+  margin: 10px auto;
+  width: 60px;
+  height: 0.5px;
+  background: linear-gradient(to right, transparent, rgba(167,139,250,0.4), transparent);
+}
+
+/* Letter body */
+.letter-salute {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--starlight);
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.letter-salute .name-inline {
+  background: linear-gradient(to right, #a78bfa, #e8779a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.letter-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: rgba(232,238,255,0.78);
+}
+
+.letter-body p { margin-bottom: 16px; }
+.letter-body p:last-child { margin-bottom: 0; }
+
+.hl-rose { color: var(--rose); font-style: italic; }
+.hl-lav  { color: var(--lavender); }
+.hl-gold { color: var(--gold); font-style: italic; }
+.hl-ice  { color: var(--ice); }
+
+/* star divider */
+.div-stars {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0;
+  opacity: 0.35;
+}
+
+.div-line {
+  flex: 1;
+  height: 0.5px;
+  background: linear-gradient(to right, transparent, rgba(167,139,250,0.5), transparent);
+}
+
+.div-glyph {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--lavender);
+}
+
+/* Signature */
+.signature {
+  margin-top: 28px;
+  text-align: right;
+  position: relative;
+  z-index: 1;
+}
+
+.sig-from {
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  color: rgba(232,238,255,0.3);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.sig-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--rose);
+}
+
+/* ═══════════════════════════════
+   PHOTO SECTION (legacy - kept for compatibility)
+═══════════════════════════════ */
+.photo-section {
+  margin: 24px 16px 0;
+}
+
+.photo-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.photo-heading-line {
+  flex:1;
+  height:0.5px;
+  background: linear-gradient(to right, rgba(167,139,250,0.3), transparent);
+}
+
+.photo-heading-text {
+  font-size: 0.55rem;
+  letter-spacing: 0.35em;
+  color: var(--lavender);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.photo-slot {
+  aspect-ratio: 4/3;
+  border-radius: 12px;
+  border: 0.5px solid rgba(167,139,250,0.2);
+  overflow: hidden;
+  position: relative;
+  background: rgba(13,8,40,0.7);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s;
+}
+
+.photo-slot:active { transform: scale(0.97); }
+
+.photo-slot img {
+  width:100%; height:100%;
+  object-fit:cover; display:block;
+}
+
+.slot-placeholder {
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  gap:8px;
+  border-radius: 12px;
+}
+
+.slot-icon {
+  font-size: 1.6rem;
+  opacity:0.5;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.slot-icon:nth-child(1) { animation-delay: 0s; }
+
+.slot-text {
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  color: rgba(167,139,250,0.4);
+  text-align:center;
+  line-height:1.6;
+}
+
+.photo-slot input[type="file"] { display:none; }
+
+/* ═══════════════════════════════════════════
+   🪐 PLANET OF MEMORIES — NEW SECTION
+═══════════════════════════════════════════ */
+.pom-section {
+  position: relative;
+  padding: 20px 0 80px;
+  overflow: hidden;
+}
+
+/* Section header */
+.pom-header {
+  text-align: center;
+  padding: 0 20px 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.pom-eyebrow {
+  font-size: 0.5rem;
+  letter-spacing: 0.5em;
+  color: rgba(167,139,250,0.6);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.pom-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 9vw, 3.2rem);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  background: linear-gradient(135deg, #a78bfa 0%, #f472b6 40%, #f5c842 75%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: shimmer 5s ease-in-out infinite;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.pom-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: rgba(232,238,255,0.45);
+  letter-spacing: 0.05em;
+}
+
+.pom-header-divider {
+  margin: 18px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 300px;
+}
+.pom-header-line {
+  flex: 1;
+  height: 0.5px;
+  background: linear-gradient(to right, transparent, rgba(167,139,250,0.4), transparent);
+}
+.pom-header-glyph {
+  font-size: 0.65rem;
+  color: rgba(245,200,66,0.6);
+  letter-spacing: 0.2em;
+}
+
+/* Galaxy field — star mini dots */
+.pom-galaxy-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Each planet system */
+.pom-planet-system {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+  max-width: 420px;
+  z-index: 2;
+}
+
+/* Offset alternating planets */
+.pom-planet-system:nth-child(even) {
+  align-self: flex-end;
+  margin-right: 0;
+  margin-left: auto;
+  padding-right: 10px;
+}
+.pom-planet-system:nth-child(odd) {
+  align-self: flex-start;
+  margin-left: 0;
+  margin-right: auto;
+  padding-left: 10px;
+}
+
+.pom-systems-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+  padding: 0 4px;
+}
+
+/* Orbit ring around planet */
+.pom-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 0.5px solid rgba(167,139,250,0.18);
+  pointer-events: none;
+  animation: pom-orbit-pulse 6s ease-in-out infinite;
+}
+
+.pom-orbit-1 {
+  width: calc(100% + 60px);
+  height: calc(100% + 60px);
+  top: -30px;
+  left: -30px;
+  animation-delay: 0s;
+  border-color: rgba(167,139,250,0.12);
+}
+.pom-orbit-2 {
+  width: calc(100% + 100px);
+  height: calc(100% + 100px);
+  top: -50px;
+  left: -50px;
+  animation-delay: 1.5s;
+  border-color: rgba(232,119,154,0.08);
+}
+
+@keyframes pom-orbit-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.02); }
+}
+
+/* Planet wrap — the main circle */
+.pom-planet-wrap {
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+  /* floating animation assigned per planet */
+  animation: pom-float-a var(--pf-dur, 8s) ease-in-out infinite;
+  animation-delay: var(--pf-dl, 0s);
+}
+
+.pom-planet-wrap:hover {
+  transform: scale(1.07);
+}
+
+.pom-planet-wrap:active {
+  transform: scale(0.97);
+}
+
+@keyframes pom-float-a {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(var(--pf-y, -14px)); }
+}
+
+/* Planet circle itself */
+.pom-planet {
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  /* size set per planet via inline style */
+  box-shadow:
+    0 0 30px var(--pg-color, rgba(167,139,250,0.4)),
+    0 0 60px var(--pg-color2, rgba(167,139,250,0.15)),
+    0 0 100px var(--pg-color3, rgba(167,139,250,0.06)),
+    inset 0 0 30px rgba(0,0,0,0.6);
+  animation: pom-glow-pulse var(--pg-dur, 4s) ease-in-out infinite;
+  animation-delay: var(--pg-dl, 0s);
+  border: 1.5px solid var(--pg-border, rgba(167,139,250,0.3));
+}
+
+@keyframes pom-glow-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 25px var(--pg-color, rgba(167,139,250,0.35)),
+      0 0 55px var(--pg-color2, rgba(167,139,250,0.12)),
+      0 0 90px var(--pg-color3, rgba(167,139,250,0.05)),
+      inset 0 0 30px rgba(0,0,0,0.6);
+  }
+  50% {
+    box-shadow:
+      0 0 45px var(--pg-color, rgba(167,139,250,0.6)),
+      0 0 90px var(--pg-color2, rgba(167,139,250,0.25)),
+      0 0 140px var(--pg-color3, rgba(167,139,250,0.1)),
+      inset 0 0 30px rgba(0,0,0,0.4);
+  }
+}
+
+/* Photo inside planet */
+.pom-planet img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+  transition: transform 0.5s ease;
+}
+
+.pom-planet-wrap:hover .pom-planet img {
+  transform: scale(1.05);
+}
+
+/* Placeholder when no image */
+.pom-planet-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, var(--pg-inner1, #1a0a3c), var(--pg-inner2, #04030d));
+  cursor: pointer;
+}
+
+.pom-planet-placeholder-icon {
+  font-size: 2.2rem;
+  opacity: 0.5;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.pom-planet-placeholder-text {
+  font-size: 0.5rem;
+  letter-spacing: 0.15em;
+  color: rgba(167,139,250,0.4);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Planet surface overlay — texture effect */
+.pom-planet-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 35% 30%, rgba(255,255,255,0.12) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Saturn ring — SVG absolutely placed */
+.pom-ring-svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 4;
+  animation: pom-ring-spin var(--pr-dur, 20s) linear infinite;
+  animation-direction: var(--pr-dir, normal);
+}
+
+@keyframes pom-ring-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg) rotateX(70deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg) rotateX(70deg); }
+}
+
+/* Planet number badge */
+.pom-planet-number {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(10,5,28,0.92);
+  border: 1px solid rgba(245,200,66,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.42rem;
+  letter-spacing: 0.1em;
+  color: rgba(245,200,66,0.8);
+  font-family: 'Space Mono', monospace;
+  z-index: 5;
+  box-shadow: 0 0 10px rgba(245,200,66,0.2);
+}
+
+/* Planet label — below the planet */
+.pom-planet-label {
+  text-align: center;
+  margin-top: 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.pom-planet-orbit-name {
+  font-size: 0.48rem;
+  letter-spacing: 0.4em;
+  color: rgba(167,139,250,0.55);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.pom-planet-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--starlight);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.pom-planet-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.8rem;
+  color: rgba(232,238,255,0.45);
+  line-height: 1.7;
+  max-width: 280px;
+  margin: 0 auto;
+  font-style: italic;
+}
+
+/* Tiny star dots scattered around */
+.pom-star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  pointer-events: none;
+  animation: pom-star-twinkle var(--ps-dur, 3s) ease-in-out infinite;
+  animation-delay: var(--ps-dl, 0s);
+  opacity: var(--ps-op, 0.4);
+  z-index: 1;
+}
+
+@keyframes pom-star-twinkle {
+  0%, 100% { opacity: var(--ps-lo, 0.15); transform: scale(1); }
+  50%       { opacity: var(--ps-hi, 0.8);  transform: scale(1.5); }
+}
+
+/* Click ripple */
+.pom-click-ripple {
+  position: fixed;
+  border-radius: 50%;
+  border: 2px solid rgba(167,139,250,0.6);
+  pointer-events: none;
+  z-index: 999;
+  animation: pom-ripple 0.7s ease-out forwards;
+}
+
+@keyframes pom-ripple {
+  0%   { width: 0; height: 0; opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  100% { width: 160px; height: 160px; opacity: 0; transform: translate(-50%,-50%) scale(1); }
+}
+
+/* Click message popup */
+.pom-click-msg {
+  position: fixed;
+  z-index: 1000;
+  background: rgba(10,5,28,0.92);
+  border: 0.5px solid rgba(167,139,250,0.35);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.7rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--starlight);
+  pointer-events: none;
+  text-align: center;
+  max-width: 200px;
+  backdrop-filter: blur(12px);
+  animation: pom-msg-pop 0.4s cubic-bezier(.34,1.56,.64,1) forwards,
+             pom-msg-fade 0.4s ease 1.8s forwards;
+  transform: translate(-50%, -130%);
+  box-shadow: 0 0 20px rgba(167,139,250,0.15);
+}
+
+@keyframes pom-msg-pop  { from { opacity:0; scale:.8; } to { opacity:1; scale:1; } }
+@keyframes pom-msg-fade { from { opacity:1; } to { opacity:0; } }
+
+
+
+/* Responsive */
+@media (min-width: 480px) {
+  .pom-planet-system:nth-child(even) {
+    padding-right: 40px;
+  }
+  .pom-planet-system:nth-child(odd) {
+    padding-left: 40px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pom-title { font-size: 1.75rem; }
+}
+
+/* ═══════════════════════════════
+   FLOATING PARTICLES (JS-driven)
+═══════════════════════════════ */
+.particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2;
+  animation: particleFall linear infinite;
+  opacity: 0;
+}
+
+@keyframes particleFall {
+  0%   { opacity:0; transform:translateY(0) rotate(0deg); }
+  8%   { opacity:1; }
+  88%  { opacity:0.6; }
+  100% { opacity:0; transform:translateY(100vh) rotate(720deg); }
+}
+
+/* ═══════════════════════════════
+   FOOTER
+═══════════════════════════════ */
+.footer {
+  text-align: center;
+  padding: 40px 24px 20px;
+  font-size:0.55rem;
+  letter-spacing:0.25em;
+  color:rgba(232,238,255,0.15);
+}
+
+/* ═══════════════════════════════
+   MOBILE SAFE
+═══════════════════════════════ */
+@media (max-width: 360px) {
+  .hero-name { font-size: 3.5rem; }
+  .letter-card { padding: 24px 18px 28px; }
+  .letter-body { font-size:0.98rem; }
+}
+
+/* ═══════════════════════════════
+   SECTION DIVIDER
+═══════════════════════════════ */
+.section-gap { margin-top: 28px; }
+
+/* ═══════════════════════════════
+   COSMIC MISSION LOG
+═══════════════════════════════ */
+.mission-section {
+  margin: 0 16px;
+  position: relative;
+}
+
+.mission-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.mission-heading-line {
+  flex: 1;
+  height: 0.5px;
+  background: linear-gradient(to right, rgba(147,197,253,0.35), transparent);
+}
+.mission-heading-line.rev {
+  background: linear-gradient(to left, rgba(147,197,253,0.35), transparent);
+}
+.mission-heading-text {
+  font-size: 0.52rem;
+  letter-spacing: 0.35em;
+  color: var(--ice);
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.mission-panel {
+  border-radius: 14px;
+  border: 0.5px solid rgba(147,197,253,0.25);
+  background: linear-gradient(140deg, rgba(5,12,35,0.97), rgba(8,16,45,0.99));
+  padding: 24px 22px 26px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+}
+
+/* hologram scan line sweep */
+.mission-panel::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  top: -2px;
+  background: linear-gradient(to right, transparent, rgba(147,197,253,0.6), transparent);
+  animation: scanSweep 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scanSweep {
+  0%   { top: -2px; opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 0.4; }
+  100% { top: 102%; opacity: 0; }
+}
+
+/* corner brackets */
+.mission-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, rgba(147,197,253,0.1) 0%, transparent 30%),
+    linear-gradient(315deg, rgba(167,139,250,0.06) 0%, transparent 25%);
+  pointer-events: none;
+}
+
+.mission-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(147,197,253,0.5);
+  border-style: solid;
+}
+.mission-corner.tl { top: 8px; left: 8px;  border-width: 1px 0 0 1px; }
+.mission-corner.tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; }
+.mission-corner.bl { bottom: 8px; left: 8px;  border-width: 0 0 1px 1px; }
+.mission-corner.br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+
+.mission-id-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.mission-id {
+  font-size: 0.5rem;
+  letter-spacing: 0.3em;
+  color: rgba(147,197,253,0.45);
+}
+
+.mission-status-dot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.48rem;
+  letter-spacing: 0.25em;
+  color: rgba(100,220,120,0.8);
+}
+
+.status-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 6px #4ade80;
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%,100% { opacity:1; box-shadow: 0 0 6px #4ade80; }
+  50%      { opacity:0.4; box-shadow: 0 0 12px #4ade80; }
+}
+
+.mission-divider {
+  height: 0.5px;
+  background: linear-gradient(to right, transparent, rgba(147,197,253,0.2), transparent);
+  margin: 0 0 18px;
+}
+
+.mission-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.mission-field {
+  position: relative;
+}
+
+.mf-label {
+  font-size: 0.42rem;
+  letter-spacing: 0.3em;
+  color: rgba(147,197,253,0.4);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.mf-value {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--starlight);
+  line-height: 1.35;
+}
+
+.mf-value.highlight {
+  background: linear-gradient(to right, #93c5fd, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+.mf-value.green {
+  color: #4ade80;
+  text-shadow: 0 0 10px rgba(74,222,128,0.4);
+}
+
+/* loading bar */
+.mission-bar-wrap {
+  margin-top: 20px;
+  position: relative;
+  z-index: 1;
+}
+.mission-bar-label {
+  font-size: 0.42rem;
+  letter-spacing: 0.3em;
+  color: rgba(147,197,253,0.4);
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+.mission-bar-track {
+  height: 3px;
+  background: rgba(147,197,253,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.mission-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 2px;
+  background: linear-gradient(to right, #3b82f6, #a78bfa, #f472b6);
+  box-shadow: 0 0 8px rgba(167,139,250,0.5);
+  animation: barLoad 2.5s cubic-bezier(.4,0,.2,1) 0.6s forwards;
+}
+@keyframes barLoad { to { width: 100%; } }
+
+/* ═══════════════════════════════
+   COSMIC FORECAST
+═══════════════════════════════ */
+.forecast-section {
+  margin: 0 16px;
+}
+
+.forecast-panel {
+  border-radius: 14px;
+  border: 0.5px solid rgba(167,139,250,0.2);
+  background: linear-gradient(150deg, rgba(12,6,38,0.97), rgba(6,3,22,0.99));
+  padding: 22px 20px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.forecast-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -60%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(167,139,250,0.04), transparent);
+  animation: holoPan 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes holoPan {
+  0%   { left: -60%; }
+  100% { left: 120%; }
+}
+
+.forecast-title-row {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.forecast-eyebrow {
+  font-size: 0.44rem;
+  letter-spacing: 0.4em;
+  color: rgba(167,139,250,0.5);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.forecast-date {
+  font-size: 0.52rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  opacity: 0.6;
+}
+
+.forecast-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.forecast-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.025);
+  border: 0.5px solid rgba(167,139,250,0.1);
+  position: relative;
+  overflow: hidden;
+  animation: forecastFadeIn 0.6s ease both;
+}
+.forecast-item:nth-child(1) { animation-delay: 0.1s; }
+.forecast-item:nth-child(2) { animation-delay: 0.25s; }
+.forecast-item:nth-child(3) { animation-delay: 0.4s; }
+.forecast-item:nth-child(4) { animation-delay: 0.55s; }
+
+@keyframes forecastFadeIn {
+  from { opacity:0; transform:translateX(-10px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+
+.fi-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+.fi-content { flex: 1; }
+
+.fi-label {
+  font-size: 0.44rem;
+  letter-spacing: 0.28em;
+  color: rgba(167,139,250,0.5);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.fi-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  color: var(--starlight);
+  line-height: 1.4;
+}
+
+.fi-bar {
+  margin-top: 6px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+.fi-bar-fill {
+  height: 100%;
+  border-radius: 1px;
+  animation: fiBarLoad 1.8s ease both;
+}
+@keyframes fiBarLoad { from { width:0%; } }
+
+.fi-bar-fill.c1 { width: 88%; background: linear-gradient(to right, #a78bfa, #c4b5fd); }
+.fi-bar-fill.c2 { width: 94%; background: linear-gradient(to right, #f472b6, #fb7185); }
+.fi-bar-fill.c3 { width: 76%; background: linear-gradient(to right, #38bdf8, #93c5fd); }
+.fi-bar-fill.c4 { width: 100%; background: linear-gradient(to right, #fbbf24, #f5c842); animation-duration:2.4s; }
+
+/* ═══════════════════════════════
+   MESSAGE FROM THE UNIVERSE
+═══════════════════════════════ */
+.universe-msg-section {
+  margin: 0 16px;
+}
+
+.universe-msg-card {
+  border-radius: 14px;
+  border: 0.5px solid rgba(245,200,66,0.2);
+  background: linear-gradient(155deg, rgba(10,6,28,0.98), rgba(4,3,16,0.99));
+  padding: 28px 22px 30px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* starfield shimmer bg */
+.universe-msg-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%,   rgba(245,200,66,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 100%,  rgba(167,139,250,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 35% at 80% 80%,   rgba(232,119,154,0.05) 0%, transparent 55%);
+  pointer-events: none;
+  animation: msgGlow 10s ease-in-out infinite alternate;
+}
+@keyframes msgGlow {
+  0%   { opacity:0.5; }
+  100% { opacity:1; }
+}
+
+.msg-transmission {
+  font-size: 0.44rem;
+  letter-spacing: 0.4em;
+  color: rgba(245,200,66,0.45);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.msg-coords {
+  font-size: 0.4rem;
+  letter-spacing: 0.25em;
+  color: rgba(147,197,253,0.3);
+  margin-bottom: 22px;
+  position: relative;
+  z-index: 1;
+  font-family: 'Space Mono', monospace;
+}
+
+.msg-quote-mark {
+  font-size: 3rem;
+  line-height: 0.6;
+  color: rgba(245,200,66,0.15);
+  font-family: Georgia, serif;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.msg-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.95;
+  color: rgba(232,238,255,0.82);
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.01em;
+}
+
+.msg-body .msg-hl {
+  color: var(--gold);
+  font-style: normal;
+  text-shadow: 0 0 18px rgba(245,200,66,0.4);
+  animation: goldPulse 4s ease-in-out infinite;
+}
+@keyframes goldPulse {
+  0%,100% { text-shadow: 0 0 10px rgba(245,200,66,0.3); }
+  50%      { text-shadow: 0 0 22px rgba(245,200,66,0.6); }
+}
+
+.msg-signal {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+.msg-signal-line {
+  flex: 1;
+  max-width: 60px;
+  height: 0.5px;
+  background: linear-gradient(to right, transparent, rgba(245,200,66,0.3));
+}
+.msg-signal-line.rev { background: linear-gradient(to left, transparent, rgba(245,200,66,0.3)); }
+.msg-signal-text {
+  font-size: 0.4rem;
+  letter-spacing: 0.3em;
+  color: rgba(245,200,66,0.35);
+  animation: signalBlink 3s ease-in-out infinite;
+}
+@keyframes signalBlink {
+  0%,100% { opacity:0.35; }
+  50%      { opacity:0.9; }
+}
+
+/* ═══════════════════════════════
+   ASTRONOMY EASTER EGG
+═══════════════════════════════ */
+.astro-note-section {
+  margin: 0 16px;
+}
+
+.astro-note {
+  border-radius: 12px;
+  border: 0.5px solid rgba(147,197,253,0.15);
+  background: rgba(5,10,28,0.85);
+  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Space Mono', monospace;
+}
+
+.astro-note::before {
+  content: '// ASTRONOMICAL DATA LOG';
+  position: absolute;
+  top: 8px; left: 18px;
+  font-size: 0.38rem;
+  letter-spacing: 0.2em;
+  color: rgba(147,197,253,0.2);
+  pointer-events: none;
+}
+
+.astro-data-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 5px 0;
+  border-bottom: 0.5px solid rgba(255,255,255,0.04);
+}
+.astro-data-row:first-of-type { margin-top: 20px; }
+.astro-data-row:last-child { border-bottom: none; }
+
+.adr-key {
+  font-size: 0.42rem;
+  letter-spacing: 0.2em;
+  color: rgba(147,197,253,0.4);
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 100px;
+}
+.adr-dots {
+  flex: 1;
+  border-bottom: 0.5px dotted rgba(255,255,255,0.08);
+  margin-bottom: 3px;
+}
+.adr-val {
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  color: var(--starlight);
+  text-align: right;
+  white-space: nowrap;
+}
+.adr-val.gold { color: var(--gold); }
+.adr-val.lav  { color: var(--lavender); }
+.adr-val.ice  { color: var(--ice); }
+
+.astro-footnote {
+  margin-top: 10px;
+  font-size: 0.38rem;
+  letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.15);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════
+   GLOW TEXT UTILITY
+═══════════════════════════════ */
+.glow-lav {
+  text-shadow: 0 0 14px rgba(167,139,250,0.55), 0 0 28px rgba(167,139,250,0.2);
+  animation: glowPulse 5s ease-in-out infinite;
+}
+.glow-rose {
+  text-shadow: 0 0 14px rgba(232,119,154,0.55), 0 0 28px rgba(232,119,154,0.2);
+  animation: glowPulse 5s ease-in-out infinite 1.5s;
+}
+.glow-ice {
+  text-shadow: 0 0 14px rgba(147,197,253,0.55), 0 0 28px rgba(147,197,253,0.2);
+  animation: glowPulse 5s ease-in-out infinite 3s;
+}
+@keyframes glowPulse {
+  0%,100% { opacity:0.85; }
+  50%      { opacity:1; }
+}
+
+/* ═══════════════════════════════
+   METEOR SHOWER
+═══════════════════════════════ */
+.meteor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: white;
+}
+</style>
+</head>
+<body>
+
+<!-- STARFIELD -->
+<canvas id="canvas-bg"></canvas>
+<!-- NEBULA & AURORA -->
+<div id="nebula-bg"></div>
+<div class="cosmic-aurora"></div>
+
+<!-- ══════════ INTRO SCREEN ══════════ -->
+<div id="intro">
+  <div class="milky-way"></div>
+  <div id="introStars"></div>
+
+  <!-- BLACK HOLE canvas -->
+  <div class="blackhole-wrap">
+    <canvas id="bh-canvas"></canvas>
+  </div>
+
+  <!-- PLANET kiri atas -->
+  <svg class="intro-planet" style="left:6%;top:12%;width:72px;height:72px;--fp-dur:14s;--fp-y:-10px;--fp-r:-4deg;" viewBox="0 0 72 72">
+    <defs>
+      <radialGradient id="p1g" cx="38%" cy="32%">
+        <stop offset="0%" stop-color="#6b3fa0"/>
+        <stop offset="60%" stop-color="#2a1060"/>
+        <stop offset="100%" stop-color="#0d0520"/>
+      </radialGradient>
+      <radialGradient id="p1atm" cx="50%" cy="50%">
+        <stop offset="70%" stop-color="transparent"/>
+        <stop offset="100%" stop-color="rgba(120,80,220,0.18)"/>
+      </radialGradient>
+    </defs>
+    <!-- atmosphere glow -->
+    <circle cx="36" cy="36" r="34" fill="url(#p1atm)"/>
+    <!-- planet body -->
+    <circle cx="36" cy="36" r="27" fill="url(#p1g)"/>
+    <!-- cloud bands -->
+    <ellipse cx="36" cy="30" rx="22" ry="3.5" fill="rgba(160,100,255,0.13)" rx="22"/>
+    <ellipse cx="36" cy="38" rx="20" ry="2.5" fill="rgba(100,60,200,0.10)"/>
+    <ellipse cx="36" cy="44" rx="16" ry="2" fill="rgba(180,120,255,0.08)"/>
+    <!-- ring -->
+    <ellipse cx="36" cy="36" rx="44" ry="10" fill="none" stroke="rgba(167,139,250,0.35)" stroke-width="1.5" transform="rotate(-22 36 36)"/>
+    <ellipse cx="36" cy="36" rx="38" ry="8" fill="none" stroke="rgba(167,139,250,0.15)" stroke-width="0.8" transform="rotate(-22 36 36)"/>
+    <!-- specular highlight -->
+    <circle cx="28" cy="26" r="6" fill="rgba(200,170,255,0.12)"/>
+  </svg>
+
+  <!-- PLANET kanan tengah -->
+  <svg class="intro-planet" style="right:5%;top:30%;width:90px;height:90px;--fp-dur:11s;--fp-dl:-3s;--fp-y:-16px;--fp-r:5deg;" viewBox="0 0 90 90">
+    <defs>
+      <radialGradient id="p2g" cx="36%" cy="30%">
+        <stop offset="0%" stop-color="#c8603a"/>
+        <stop offset="45%" stop-color="#7a2810"/>
+        <stop offset="100%" stop-color="#1a0508"/>
+      </radialGradient>
+      <radialGradient id="p2atm" cx="50%" cy="50%">
+        <stop offset="72%" stop-color="transparent"/>
+        <stop offset="100%" stop-color="rgba(220,100,50,0.15)"/>
+      </radialGradient>
+    </defs>
+    <circle cx="45" cy="45" r="43" fill="url(#p2atm)"/>
+    <circle cx="45" cy="45" r="34" fill="url(#p2g)"/>
+    <!-- storm bands -->
+    <ellipse cx="45" cy="38" rx="28" ry="4" fill="rgba(255,140,60,0.18)"/>
+    <ellipse cx="45" cy="46" rx="26" ry="3" fill="rgba(180,60,20,0.14)"/>
+    <ellipse cx="45" cy="53" rx="22" ry="2.5" fill="rgba(255,100,40,0.10)"/>
+    <!-- great spot -->
+    <ellipse cx="52" cy="48" rx="7" ry="4.5" fill="rgba(255,160,80,0.22)" transform="rotate(-8 52 48)"/>
+    <circle cx="34" cy="32" r="8" fill="rgba(255,180,100,0.10)"/>
+  </svg>
+
+  <!-- PLANET kiri bawah, kecil -->
+  <svg class="intro-planet" style="left:8%;bottom:22%;width:48px;height:48px;--fp-dur:17s;--fp-dl:-6s;--fp-y:-8px;--fp-r:-2deg;" viewBox="0 0 48 48">
+    <defs>
+      <radialGradient id="p3g" cx="40%" cy="35%">
+        <stop offset="0%" stop-color="#4a8fa8"/>
+        <stop offset="100%" stop-color="#071520"/>
+      </radialGradient>
+    </defs>
+    <circle cx="24" cy="24" r="22" fill="url(#p3g)"/>
+    <ellipse cx="24" cy="20" rx="16" ry="2.5" fill="rgba(100,200,255,0.12)"/>
+    <ellipse cx="24" cy="27" rx="14" ry="2" fill="rgba(60,160,220,0.09)"/>
+    <circle cx="18" cy="18" r="5" fill="rgba(160,230,255,0.10)"/>
+  </svg>
+
+  <!-- PLANET kanan bawah, medium dengan ring horizontal -->
+  <svg class="intro-planet" style="right:7%;bottom:18%;width:64px;height:64px;--fp-dur:9s;--fp-dl:-2s;--fp-y:-12px;--fp-r:6deg;" viewBox="0 0 64 64">
+    <defs>
+      <radialGradient id="p4g" cx="38%" cy="33%">
+        <stop offset="0%" stop-color="#a0c870"/>
+        <stop offset="55%" stop-color="#3a6018"/>
+        <stop offset="100%" stop-color="#0a1404"/>
+      </radialGradient>
+      <radialGradient id="p4atm" cx="50%" cy="50%">
+        <stop offset="68%" stop-color="transparent"/>
+        <stop offset="100%" stop-color="rgba(120,200,80,0.12)"/>
+      </radialGradient>
+    </defs>
+    <circle cx="32" cy="32" r="30" fill="url(#p4atm)"/>
+    <circle cx="32" cy="32" r="24" fill="url(#p4g)"/>
+    <ellipse cx="32" cy="27" rx="19" ry="2.8" fill="rgba(180,255,100,0.12)"/>
+    <ellipse cx="32" cy="34" rx="17" ry="2" fill="rgba(80,160,40,0.10)"/>
+    <!-- rings lebih flat/proper -->
+    <ellipse cx="32" cy="32" rx="38" ry="7" fill="none" stroke="rgba(160,220,100,0.3)" stroke-width="1.2" transform="rotate(-10 32 32)"/>
+    <ellipse cx="32" cy="32" rx="33" ry="6" fill="none" stroke="rgba(120,200,70,0.15)" stroke-width="0.8" transform="rotate(-10 32 32)"/>
+    <circle cx="24" cy="24" r="5" fill="rgba(200,255,150,0.09)"/>
+  </svg>
+
+  <!-- PHOTO FRAME (replaces ring+orb) -->
+  <div class="intro-photo-wrap" onclick="pickIntroPhoto()" style="z-index:4">
+    <div class="ring-container">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+    </div>
+    <div class="intro-photo-frame" id="introPhotoFrame">
+      <div class="intro-photo-hint" id="introPhotoHint">
+        <img src="intro-photo.png" alt="Memory 1">
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="intro-name">Lana</div>
+  <div class="intro-sub">18 · 28 Juni · Selamat Ulang Tahun</div>
+
+  <button class="open-btn" id="openBtn" onclick="openLetter()">
+    <div class="envelope-icon">
+      <svg class="env-svg" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="8" width="62" height="35" rx="3" fill="#0e0826" stroke="rgba(167,139,250,0.35)" stroke-width="0.8"/>
+        <path d="M1 8 L32 28 L63 8" stroke="rgba(167,139,250,0.2)" stroke-width="0.8" fill="none"/>
+        <path d="M1 43 L22 27" stroke="rgba(100,80,180,0.15)" stroke-width="0.8" fill="none"/>
+        <path d="M63 43 L42 27" stroke="rgba(100,80,180,0.15)" stroke-width="0.8" fill="none"/>
+        <path class="env-flap-svg" d="M1 8 L32 27 L63 8 L63 8 Q62 5 59 4 L5 4 Q2 5 1 8 Z" fill="#1a0a3c" stroke="rgba(167,139,250,0.3)" stroke-width="0.8"/>
+        <circle cx="32" cy="22" r="5" fill="#f5c842" opacity="0.8"/>
+        <text x="32" y="26" text-anchor="middle" font-size="6" fill="#1a0a3c">★</text>
+      </svg>
+    </div>
+    <span class="open-label">ketuk untuk membuka</span>
+  </button>
+</div>
+
+<!-- ══════════ MAIN PAGE ══════════ -->
+<div id="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="aurora">
+      <div class="aurora-1"></div>
+      <div class="aurora-2"></div>
+    </div>
+
+    <!-- planet right -->
+    <svg class="hero-planet" viewBox="0 0 80 80">
+      <defs>
+        <radialGradient id="pg" cx="38%" cy="35%">
+          <stop offset="0%" stop-color="#4c2e8f"/>
+          <stop offset="100%" stop-color="#0c0520"/>
+        </radialGradient>
+      </defs>
+      <circle cx="40" cy="40" r="30" fill="url(#pg)"/>
+      <ellipse cx="40" cy="40" rx="48" ry="10" fill="none" stroke="rgba(167,139,250,0.3)" stroke-width="1.2" transform="rotate(-18 40 40)"/>
+    </svg>
+
+    <!-- planet left -->
+    <svg class="hero-planet2" viewBox="0 0 50 50">
+      <defs>
+        <radialGradient id="pg2" cx="38%" cy="35%">
+          <stop offset="0%" stop-color="#8f4560"/>
+          <stop offset="100%" stop-color="#200510"/>
+        </radialGradient>
+      </defs>
+      <circle cx="25" cy="25" r="18" fill="url(#pg2)"/>
+    </svg>
+
+    <div class="hero-eyebrow glow-lav">✦ surat dari luar angkasa ✦</div>
+    <h1 class="hero-name">
+      Lana
+      <span class="hero-18">delapan belas</span>
+    </h1>
+    <div class="hero-date">28 · VI · 2025</div>
+  </section>
+
+  <!-- LETTER CARD -->
+  <div class="letter-card reveal">
+    <div class="corner-stars">
+      <div class="cs cs-1"></div>
+      <div class="cs cs-2"></div>
+      <div class="cs cs-3"></div>
+    </div>
+    <div class="corner-stars-r">
+      <div class="cs cs-1"></div>
+      <div class="cs cs-2"></div>
+      <div class="cs cs-3"></div>
+    </div>
+
+    <div class="letter-stamp">
+      <div class="stamp-line">28 juni · transmitted from the stars</div>
+      <div class="stamp-divider"></div>
+    </div>
+
+    <div class="letter-salute">
+      Untuk <span class="name-inline">Lana</span>,<br>
+      penjelajah antariksa yang paling aku kagumi —
+    </div>
+
+    <div class="letter-body">
+      <p>
+        Hari ini, semesta berhenti sejenak. Bintang-bintang di galaksi yang jauh
+        berbisik satu sama lain — <span class="hl-rose">ada seseorang yang istimewa
+        merayakan harinya</span>. Dan itu kamu, Lana.
+      </p>
+
+      <div class="div-stars">
+        <div class="div-line"></div>
+        <div class="div-glyph">· ✦ ·</div>
+        <div class="div-line"></div>
+      </div>
+
+      <p>
+        Delapan belas tahun. Bayangkan itu — <span class="hl-lav">18 kali bumi
+        mengelilingi matahari hanya demi mengantarkanmu ke titik ini.</span>
+        Kamu bukan sekadar seseorang yang suka luar angkasa. Kamu sendiri adalah
+        sebuah nebula — penuh warna yang belum selesai terbentuk, penuh energi
+        yang sedang menunggu meledak jadi sesuatu yang indah.
+      </p>
+
+      <p>
+        Di luar sana, ada <span class="hl-gold">miliaran bintang yang belum punya
+        nama</span>. Persis seperti mimpi-mimpimu yang belum sempat kamu ucapkan keras-keras.
+        Tapi aku percaya — kamu akan menemukannya satu per satu. Karena kamu punya
+        sesuatu yang tidak dimiliki semua orang: cara melihat dunia yang membuatnya
+        terasa lebih besar dan lebih ajaib dari biasanya.
+      </p>
+
+      <div class="div-stars">
+        <div class="div-line"></div>
+        <div class="div-glyph">· ✦ ·</div>
+        <div class="div-line"></div>
+      </div>
+
+      <p>
+        Di hari yang ke-18 ini, aku hanya ingin bilang satu hal yang penting:
+        <span class="hl-rose">terima kasih sudah ada di orbit yang sama denganku.</span>
+        Kamu adalah salah satu orang yang membuat hidupku terasa seperti melihat aurora —
+        tidak pernah bosan, selalu takjub.
+      </p>
+
+      <p>
+        Semoga tahun ini membawa <span class="hl-ice">petualangan baru yang lebih luas
+        dari galaksi manapun</span>. Semoga setiap pintumu terbuka ke cakrawala yang
+        belum pernah terbayangkan. Dan semoga kamu selalu ingat —
+        <span class="hl-gold">kamu bukan hanya pengamat bintang. Kamu adalah salah satunya.</span>
+      </p>
+
+      <p>
+        Selamat ulang tahun ke-18, Lana. 🚀<br>
+        Langit bukan batasanmu — langit adalah rumahmu.
+      </p>
+    </div>
+
+    <div class="signature">
+      <div class="sig-from">with love, always —</div>
+      <div class="sig-name">temanmu kilua ✨</div>
+    </div>
+  </div>
+
+  <!-- 🪐 PLANET OF MEMORIES -->
+  <section class="pom-section reveal" id="pomSection">
+
+    <!-- Galaxy star field background -->
+    <div class="pom-galaxy-field" id="pomGalaxyField"></div>
+
+    <!-- Section Header -->
+    <div class="pom-header">
+      <div class="pom-eyebrow">✦ memory galaxy ✦</div>
+      <div class="pom-title">Planet of Memories</div>
+      <div class="pom-subtitle">"A galaxy created from our little moments"</div>
+      <div class="pom-header-divider">
+        <div class="pom-header-line"></div>
+        <div class="pom-header-glyph">✦ ✦ ✦</div>
+        <div class="pom-header-line"></div>
+      </div>
+    </div>
+
+    <!-- All planet systems -->
+    <div class="pom-systems-wrap" id="pomSystemsWrap">
+
+      <!-- Planet 01 -->
+      <div class="pom-planet-system" style="margin-left: 5%;">
+        <div class="pom-planet-wrap"
+             style="--pf-dur:9s; --pf-dl:0s; --pf-y:-16px;"
+             onclick="pomPlanetClick(this, 'pom0', 0)">
+          <div class="pom-orbit pom-orbit-1"></div>
+          <div class="pom-orbit pom-orbit-2"></div>
+
+          <div class="pom-planet"
+               id="pomPlanet0"
+               style="width:270px; height:270px;
+                      --pg-color: rgba(167,139,250,0.45);
+                      --pg-color2: rgba(167,139,250,0.18);
+                      --pg-color3: rgba(167,139,250,0.07);
+                      --pg-border: rgba(167,139,250,0.35);
+                      --pg-dur:5s; --pg-dl:0s;">
+            <!-- ✏️ GANTI src="assets/memory1.jpg" dengan path foto kamu -->
+            <img src="memory1.png" alt="Memory 1"
+                 style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;">
+            <div class="pom-planet-overlay"></div>
+          </div>
+
+          <svg class="pom-ring-svg" style="--pr-dur:28s; --pr-dir:normal;"
+               width="360" height="360" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="180" cy="180" rx="170" ry="38"
+                     fill="none" stroke="rgba(167,139,250,0.35)" stroke-width="2.5"/>
+            <ellipse cx="180" cy="180" rx="152" ry="32"
+                     fill="none" stroke="rgba(167,139,250,0.18)" stroke-width="1.2"/>
+            <ellipse cx="180" cy="180" rx="138" ry="27"
+                     fill="none" stroke="rgba(200,170,255,0.12)" stroke-width="0.8"/>
+          </svg>
+
+          <div class="pom-planet-number">01</div>
+        </div>
+
+        <div class="pom-planet-label">
+          <div class="pom-planet-orbit-name">Planet 01 · First Orbit</div>
+          <div class="pom-planet-title">First Orbit</div>
+          <div class="pom-planet-desc">The very first coordinates where our story began to orbit around each other.</div>
+        </div>
+      </div>
+
+      <!-- Planet 02 -->
+      <div class="pom-planet-system" style="margin-right: 5%; align-self: flex-end;">
+        <div class="pom-planet-wrap"
+             style="--pf-dur:11s; --pf-dl:-2s; --pf-y:-20px;"
+             onclick="pomPlanetClick(this, 'pom1', 1)">
+          <div class="pom-orbit pom-orbit-1"></div>
+          <div class="pom-orbit pom-orbit-2"></div>
+
+          <div class="pom-planet"
+               id="pomPlanet1"
+               style="width:300px; height:300px;
+                      --pg-color: rgba(232,119,154,0.45);
+                      --pg-color2: rgba(232,119,154,0.18);
+                      --pg-color3: rgba(232,119,154,0.07);
+                      --pg-border: rgba(232,119,154,0.35);
+                      --pg-dur:6s; --pg-dl:-1s;">
+            <!-- ✏️ GANTI src="assets/memory2.jpg" dengan path foto kamu -->
+            <img src="memory2.png" alt="Memory 2"
+                 style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;">
+            <div class="pom-planet-overlay"></div>
+          </div>
+
+          <svg class="pom-ring-svg" style="--pr-dur:22s; --pr-dir:reverse;"
+               width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="200" cy="200" rx="190" ry="44"
+                     fill="none" stroke="rgba(232,119,154,0.38)" stroke-width="3"/>
+            <ellipse cx="200" cy="200" rx="170" ry="37"
+                     fill="none" stroke="rgba(232,119,154,0.2)" stroke-width="1.5"/>
+            <ellipse cx="200" cy="200" rx="152" ry="30"
+                     fill="none" stroke="rgba(255,160,180,0.1)" stroke-width="1"/>
+          </svg>
+
+          <div class="pom-planet-number">02</div>
+        </div>
+
+        <div class="pom-planet-label">
+          <div class="pom-planet-orbit-name">Planet 02 · Favorite Memory</div>
+          <div class="pom-planet-title">Favorite Memory</div>
+          <div class="pom-planet-desc">One small moment, but it has a huge gravity in my memories.</div>
+        </div>
+      </div>
+
+      <!-- Planet 03 -->
+      <div class="pom-planet-system" style="margin-left: 2%;">
+        <div class="pom-planet-wrap"
+             style="--pf-dur:13s; --pf-dl:-4s; --pf-y:-14px;"
+             onclick="pomPlanetClick(this, 'pom2', 2)">
+          <div class="pom-orbit pom-orbit-1"></div>
+          <div class="pom-orbit pom-orbit-2"></div>
+
+          <div class="pom-planet"
+               id="pomPlanet2"
+               style="width:260px; height:260px;
+                      --pg-color: rgba(147,197,253,0.45);
+                      --pg-color2: rgba(147,197,253,0.18);
+                      --pg-color3: rgba(147,197,253,0.07);
+                      --pg-border: rgba(147,197,253,0.35);
+                      --pg-dur:4.5s; --pg-dl:-2s;">
+            <!-- ✏️ GANTI src="assets/memory3.jpg" dengan path foto kamu -->
+            <img src="memory3.png" alt="Memory 3"
+                 style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;">
+            <div class="pom-planet-overlay"></div>
+          </div>
+
+          <svg class="pom-ring-svg" style="--pr-dur:35s; --pr-dir:normal;"
+               width="348" height="348" viewBox="0 0 348 348" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="174" cy="174" rx="164" ry="36"
+                     fill="none" stroke="rgba(147,197,253,0.35)" stroke-width="2.2"/>
+            <ellipse cx="174" cy="174" rx="148" ry="30"
+                     fill="none" stroke="rgba(147,197,253,0.18)" stroke-width="1.2"/>
+          </svg>
+
+          <div class="pom-planet-number">03</div>
+        </div>
+
+        <div class="pom-planet-label">
+          <div class="pom-planet-orbit-name">Planet 03 · Another Chapter</div>
+          <div class="pom-planet-title">Another Chapter</div>
+          <div class="pom-planet-desc">Every page turned together wrote a new chapter into the stars.</div>
+        </div>
+      </div>
+
+      <!-- Planet 04 -->
+      <div class="pom-planet-system" style="margin-right: 3%; align-self: flex-end;">
+        <div class="pom-planet-wrap"
+             style="--pf-dur:10s; --pf-dl:-1s; --pf-y:-18px;"
+             onclick="pomPlanetClick(this, 'pom3', 3)">
+          <div class="pom-orbit pom-orbit-1"></div>
+          <div class="pom-orbit pom-orbit-2"></div>
+
+          <div class="pom-planet"
+               id="pomPlanet3"
+               style="width:285px; height:285px;
+                      --pg-color: rgba(245,200,66,0.42);
+                      --pg-color2: rgba(245,200,66,0.16);
+                      --pg-color3: rgba(245,200,66,0.06);
+                      --pg-border: rgba(245,200,66,0.3);
+                      --pg-dur:7s; --pg-dl:-3s;">
+            <!-- ✏️ GANTI src="assets/memory4.jpg" dengan path foto kamu -->
+            <img src="memory4.jpg" alt="Memory 4"
+                 style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;">
+            <div class="pom-planet-overlay"></div>
+          </div>
+
+          <svg class="pom-ring-svg" style="--pr-dur:25s; --pr-dir:reverse;"
+               width="380" height="380" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="190" cy="190" rx="178" ry="40"
+                     fill="none" stroke="rgba(245,200,66,0.35)" stroke-width="2.8"/>
+            <ellipse cx="190" cy="190" rx="160" ry="34"
+                     fill="none" stroke="rgba(245,200,66,0.18)" stroke-width="1.5"/>
+            <ellipse cx="190" cy="190" rx="145" ry="28"
+                     fill="none" stroke="rgba(255,220,100,0.1)" stroke-width="1"/>
+          </svg>
+
+          <div class="pom-planet-number">04</div>
+        </div>
+
+        <div class="pom-planet-label">
+          <div class="pom-planet-orbit-name">Planet 04 · Special Moment</div>
+          <div class="pom-planet-title">Special Moment</div>
+          <div class="pom-planet-desc">This golden memory radiates like a young sun — warm, bright, unfading.</div>
+        </div>
+      </div>
+
+      <!-- Planet 05 -->
+      <div class="pom-planet-system" style="margin-left: 8%;">
+        <div class="pom-planet-wrap"
+             style="--pf-dur:8s; --pf-dl:-5s; --pf-y:-12px;"
+             onclick="pomPlanetClick(this, 'pom4', 4)">
+          <div class="pom-orbit pom-orbit-1"></div>
+          <div class="pom-orbit pom-orbit-2"></div>
+
+          <div class="pom-planet"
+               id="pomPlanet4"
+               style="width:255px; height:255px;
+                      --pg-color: rgba(80,220,180,0.42);
+                      --pg-color2: rgba(80,220,180,0.16);
+                      --pg-color3: rgba(80,220,180,0.06);
+                      --pg-border: rgba(80,220,180,0.3);
+                      --pg-dur:5.5s; --pg-dl:-0.5s;">
+            <!-- ✏️ GANTI src="assets/memory5.jpg" dengan path foto kamu -->
+            <img src="memory5.png" alt="Memory 5"
+                 style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;">
+            <div class="pom-planet-overlay"></div>
+          </div>
+
+          <svg class="pom-ring-svg" style="--pr-dur:30s; --pr-dir:normal;"
+               width="342" height="342" viewBox="0 0 342 342" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="171" cy="171" rx="160" ry="35"
+                     fill="none" stroke="rgba(80,220,180,0.32)" stroke-width="2"/>
+            <ellipse cx="171" cy="171" rx="144" ry="30"
+                     fill="none" stroke="rgba(80,220,180,0.15)" stroke-width="1"/>
+          </svg>
+
+          <div class="pom-planet-number">05</div>
+        </div>
+
+        <div class="pom-planet-label">
+          <div class="pom-planet-orbit-name">Planet 05 · Unforgettable Star</div>
+          <div class="pom-planet-title">Unforgettable Star</div>
+          <div class="pom-planet-desc">Some moments shine so bright they become permanent constellations in the mind.</div>
+        </div>
+      </div>
+
+      <!-- Planet 06 -->
+      <div class="pom-planet-system" style="margin-right: 6%; align-self: flex-end;">
+        <div class="pom-planet-wrap"
+             style="--pf-dur:14s; --pf-dl:-3s; --pf-y:-22px;"
+             onclick="pomPlanetClick(this, 'pom5', 5)">
+          <div class="pom-orbit pom-orbit-1"></div>
+          <div class="pom-orbit pom-orbit-2"></div>
+
+          <div class="pom-planet"
+               id="pomPlanet5"
+               style="width:310px; height:310px;
+                      --pg-color: rgba(200,130,255,0.42);
+                      --pg-color2: rgba(200,130,255,0.16);
+                      --pg-color3: rgba(200,130,255,0.06);
+                      --pg-border: rgba(200,130,255,0.3);
+                      --pg-dur:8s; --pg-dl:-2s;">
+            <!-- ✏️ GANTI src="assets/memory6.jpg" dengan path foto kamu -->
+            <img src="memory6.png" alt="Memory 6"
+                 style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;">
+            <div class="pom-planet-overlay"></div>
+          </div>
+
+          <svg class="pom-ring-svg" style="--pr-dur:18s; --pr-dir:reverse;"
+               width="414" height="414" viewBox="0 0 414 414" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="207" cy="207" rx="196" ry="46"
+                     fill="none" stroke="rgba(200,130,255,0.4)" stroke-width="3.2"/>
+            <ellipse cx="207" cy="207" rx="176" ry="40"
+                     fill="none" stroke="rgba(200,130,255,0.2)" stroke-width="1.8"/>
+            <ellipse cx="207" cy="207" rx="158" ry="33"
+                     fill="none" stroke="rgba(220,160,255,0.12)" stroke-width="1"/>
+          </svg>
+
+          <div class="pom-planet-number">06</div>
+        </div>
+
+        <div class="pom-planet-label">
+          <div class="pom-planet-orbit-name">Planet 06 · Future Memories</div>
+          <div class="pom-planet-title">Future Memories</div>
+          <div class="pom-planet-desc">Reserved for adventures yet to be written — this orbit is still forming.</div>
+        </div>
+      </div>
+
+    </div><!-- end systems wrap -->
+  </section>
+
+  <!-- ══════ COSMIC MISSION LOG ══════ -->
+  <div class="mission-section section-gap reveal">
+    <div class="mission-heading">
+      <div class="mission-heading-line"></div>
+      <div class="mission-heading-text">✦ COSMIC MISSION LOG ✦</div>
+      <div class="mission-heading-line rev"></div>
+    </div>
+    <div class="mission-panel">
+      <div class="mission-corner tl"></div>
+      <div class="mission-corner tr"></div>
+      <div class="mission-corner bl"></div>
+      <div class="mission-corner br"></div>
+
+      <div class="mission-id-row">
+        <span class="mission-id">SYS · STELLAR-ARCHIVE · 001</span>
+        <span class="mission-status-dot">
+          <span class="status-pulse"></span>
+          ACTIVE
+        </span>
+      </div>
+      <div class="mission-divider"></div>
+
+      <div class="mission-row">
+        <div class="mission-field">
+          <div class="mf-label">MISSION NAME</div>
+          <div class="mf-value highlight">LANA-18</div>
+        </div>
+        <div class="mission-field">
+          <div class="mf-label">MISSION STATUS</div>
+          <div class="mf-value green">STILL SHINING</div>
+        </div>
+        <div class="mission-field">
+          <div class="mf-label">AGE</div>
+          <div class="mf-value" style="font-size:0.62rem;line-height:1.5;color:rgba(232,238,255,0.75)">18 ORBITAL<br>CYCLES</div>
+        </div>
+        <div class="mission-field">
+          <div class="mf-label">DESTINATION</div>
+          <div class="mf-value" style="font-size:0.6rem;line-height:1.5;color:rgba(232,238,255,0.75)">UNLIMITED<br>POSSIBILITIES</div>
+        </div>
+      </div>
+
+      <div class="mission-bar-wrap">
+        <div class="mission-bar-label">
+          <span>POTENTIAL LEVEL</span>
+          <span style="color:var(--lavender)">∞</span>
+        </div>
+        <div class="mission-bar-track">
+          <div class="mission-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ COSMIC FORECAST ══════ -->
+  <div class="forecast-section section-gap reveal">
+    <div class="mission-heading">
+      <div class="mission-heading-line" style="background:linear-gradient(to right,rgba(167,139,250,0.35),transparent)"></div>
+      <div class="mission-heading-text" style="color:var(--lavender)">✦ COSMIC FORECAST FOR LANA ✦</div>
+      <div class="mission-heading-line rev" style="background:linear-gradient(to left,rgba(167,139,250,0.35),transparent)"></div>
+    </div>
+    <div class="forecast-panel">
+      <div class="forecast-title-row">
+        <div class="forecast-eyebrow">STELLAR PREDICTION · YEAR 18</div>
+        <div class="forecast-date">28.06.2025 · 00:00 GALACTIC TIME</div>
+      </div>
+      <div class="forecast-items">
+        <div class="forecast-item">
+          <span class="fi-icon" style="color:#a78bfa">🪐</span>
+          <div class="fi-content">
+            <div class="fi-label">DETECTION · SECTOR ALPHA</div>
+            <div class="fi-text">New adventures incoming</div>
+            <div class="fi-bar"><div class="fi-bar-fill c1" style="animation-delay:0.2s"></div></div>
+          </div>
+        </div>
+        <div class="forecast-item">
+          <span class="fi-icon" style="color:#f472b6">✦</span>
+          <div class="fi-content">
+            <div class="fi-label">READING · EMOTIONAL CORE</div>
+            <div class="fi-text">Happiness levels increasing</div>
+            <div class="fi-bar"><div class="fi-bar-fill c2" style="animation-delay:0.4s"></div></div>
+          </div>
+        </div>
+        <div class="forecast-item">
+          <span class="fi-icon" style="color:#38bdf8">🌠</span>
+          <div class="fi-content">
+            <div class="fi-label">TRAJECTORY · DREAM VECTOR</div>
+            <div class="fi-text">Dreams entering a new orbit</div>
+            <div class="fi-bar"><div class="fi-bar-fill c3" style="animation-delay:0.6s"></div></div>
+          </div>
+        </div>
+        <div class="forecast-item">
+          <span class="fi-icon" style="color:#fbbf24">⭐</span>
+          <div class="fi-content">
+            <div class="fi-label">HORIZON · PROXIMITY SCAN</div>
+            <div class="fi-text">Infinite possibilities approaching</div>
+            <div class="fi-bar"><div class="fi-bar-fill c4" style="animation-delay:0.8s"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ MESSAGE FROM THE UNIVERSE ══════ -->
+  <div class="universe-msg-section section-gap reveal">
+    <div class="mission-heading">
+      <div class="mission-heading-line" style="background:linear-gradient(to right,rgba(245,200,66,0.3),transparent)"></div>
+      <div class="mission-heading-text" style="color:var(--gold)">✦ MESSAGE FROM THE UNIVERSE ✦</div>
+      <div class="mission-heading-line rev" style="background:linear-gradient(to left,rgba(245,200,66,0.3),transparent)"></div>
+    </div>
+    <div class="universe-msg-card">
+      <div class="msg-transmission">TRANSMISSION RECEIVED</div>
+      <div class="msg-coords">RA 05h 34m · DEC +22° 01' · D 6,523 LY</div>
+      <div class="msg-quote-mark">"</div>
+      <div class="msg-body">
+        Jika suatu hari kamu merasa kecil<br>
+        dibanding luasnya alam semesta, ingatlah —<br><br>
+        <span class="msg-hl">bintang pun terlihat kecil dari kejauhan,</span><br>
+        tetapi cahayanya mampu melakukan perjalanan<br>
+        jutaan tahun hanya untuk <span class="msg-hl">ditemukan seseorang.</span>
+      </div>
+      <div class="msg-signal">
+        <div class="msg-signal-line"></div>
+        <div class="msg-signal-text">END OF TRANSMISSION</div>
+        <div class="msg-signal-line rev"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ ASTRONOMY EASTER EGG ══════ -->
+  <div class="astro-note-section section-gap reveal">
+    <div class="astro-note">
+      <div class="astro-data-row">
+        <span class="adr-key">SUBJECT</span>
+        <span class="adr-dots"></span>
+        <span class="adr-val gold">LANA · HOMO SAPIENS</span>
+      </div>
+      <div class="astro-data-row">
+        <span class="adr-key">ORBITAL CYCLES</span>
+        <span class="adr-dots"></span>
+        <span class="adr-val lav">18 × 365.25 DAYS</span>
+      </div>
+      <div class="astro-data-row">
+        <span class="adr-key">TOTAL DAYS ALIVE</span>
+        <span class="adr-dots"></span>
+        <span class="adr-val ice">6,574 DAYS</span>
+      </div>
+      <div class="astro-data-row">
+        <span class="adr-key">DISTANCE TRAVELED</span>
+        <span class="adr-dots"></span>
+        <span class="adr-val gold">~17.5 BILLION KM</span>
+      </div>
+      <div class="astro-data-row">
+        <span class="adr-key">EARTH ORBIT SPEED</span>
+        <span class="adr-dots"></span>
+        <span class="adr-val lav">107,208 KM/H</span>
+      </div>
+      <div class="astro-data-row">
+        <span class="adr-key">STARLIGHT AGE</span>
+        <span class="adr-dots"></span>
+        <span class="adr-val ice">JUST BEGINNING</span>
+      </div>
+      <div class="astro-footnote">
+        * kamu telah mengelilingi matahari 18 kali, menempuh jarak sekitar 17,5 miliar km
+        hanya bersama bumi — dan ini baru permulaan perjalananmu.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer" style="margin-top:40px">made with love · for lana · 2025</div>
+</div>
+
+<script>
+/* ═══════════════════ BLACK HOLE CANVAS ═══════════════════ */
+(function initBlackhole() {
+  const cvs = document.getElementById('bh-canvas');
+  const ctx  = cvs.getContext('2d');
+  let W, H, cx, cy, angle = 0;
+
+  function resize() {
+    W = cvs.width  = cvs.offsetWidth;
+    H = cvs.height = cvs.offsetHeight;
+    cx = W / 2; cy = H / 2;
+  }
+
+  // Disk radius & tilt
+  const R  = 110;   // event horizon radius
+  const DW = 220;   // disk half-width
+  const DH = 42;    // disk half-height (controls how "flat" the tilt looks)
+
+  function drawFrame(ts) {
+    ctx.clearRect(0, 0, W, H);
+    angle = ts * 0.0004;
+
+    // ── outer nebula glow ──
+    const glow = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 3.5);
+    glow.addColorStop(0,   'rgba(120,50,220,0.18)');
+    glow.addColorStop(0.4, 'rgba(80,30,160,0.08)');
+    glow.addColorStop(1,   'transparent');
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = glow;
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // ── ACCRETION DISK (drawn as tilted ellipse arcs, back half first) ──
+    // We draw back-half of disk, then singularity, then front-half on top
+    // This gives the illusion the disk goes *behind* and *in front* of the black hole
+
+    function drawDiskHalf(front) {
+      // Sweep: front = bottom half of ellipse (y > 0), back = top half
+      const startA = front ? 0 : Math.PI;
+      const endA   = front ? Math.PI : Math.PI * 2;
+
+      // Multiple concentric disk rings with color variation
+      const rings = [
+        { rw: DW * 1.0, rh: DH * 1.0, colors: [
+          [0,   'rgba(255,210,80,0.0)'],
+          [0.15,'rgba(255,200,60,0.55)'],
+          [0.3, 'rgba(255,160,40,0.75)'],
+          [0.5, 'rgba(232,100,30,0.65)'],
+          [0.65,'rgba(180,50,160,0.45)'],
+          [0.82,'rgba(80,50,200,0.25)'],
+          [1,   'rgba(40,20,120,0.0)'],
+        ]},
+        { rw: DW * 0.82, rh: DH * 0.78, colors: [
+          [0,   'rgba(255,230,100,0.0)'],
+          [0.2, 'rgba(255,220,90,0.65)'],
+          [0.45,'rgba(255,170,50,0.8)'],
+          [0.65,'rgba(220,80,30,0.55)'],
+          [0.85,'rgba(140,40,180,0.3)'],
+          [1,   'rgba(60,20,140,0.0)'],
+        ]},
+        { rw: DW * 0.62, rh: DH * 0.55, colors: [
+          [0,   'rgba(255,250,180,0.0)'],
+          [0.25,'rgba(255,240,140,0.5)'],
+          [0.5, 'rgba(255,200,80,0.6)'],
+          [0.75,'rgba(200,80,40,0.35)'],
+          [1,   'rgba(100,30,160,0.0)'],
+        ]},
+      ];
+
+      rings.forEach(({rw, rh, colors}) => {
+        // rotate the disk slowly
+        ctx.save();
+        ctx.rotate(angle * (rw > DW * 0.7 ? 0.6 : 1.0));
+
+        // Draw arc stroke for this half
+        // We fake the gradient along the arc by drawing many thin wedges
+        const steps = 80;
+        const sweep = Math.PI;
+        for (let i = 0; i < steps; i++) {
+          const t  = i / steps;
+          const t1 = (i + 1) / steps;
+          const a  = startA + sweep * t;
+          const a1 = startA + sweep * t1;
+
+          // color interpolation
+          let c = null;
+          for (let j = 0; j < colors.length - 1; j++) {
+            if (t >= colors[j][0] && t <= colors[j+1][0]) {
+              const f  = (t - colors[j][0]) / (colors[j+1][0] - colors[j][0]);
+              c = lerpColor(colors[j][1], colors[j+1][1], f);
+              break;
+            }
+          }
+          if (!c) c = colors[colors.length-1][1];
+
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          // ellipse arc segment
+          const x0 = Math.cos(a)  * rw, y0 = Math.sin(a)  * rh;
+          const x1 = Math.cos(a1) * rw, y1 = Math.sin(a1) * rh;
+          ctx.moveTo(x0, y0);
+          ctx.lineTo(x1, y1);
+          ctx.strokeStyle = c;
+          ctx.lineWidth = rh * (front ? 2.2 : 1.6);
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+    }
+
+    // BACK half of disk (renders behind singularity)
+    drawDiskHalf(false);
+
+    // ── SINGULARITY + glow ──
+    // Lensing glow
+    const lens = ctx.createRadialGradient(0, 0, R * 0.7, 0, 0, R * 1.6);
+    lens.addColorStop(0,   'rgba(200,120,255,0.35)');
+    lens.addColorStop(0.4, 'rgba(140,60,220,0.18)');
+    lens.addColorStop(1,   'transparent');
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 1.6, 0, Math.PI * 2);
+    ctx.fillStyle = lens;
+    ctx.fill();
+
+    // Photon ring (thin bright ring at photon sphere)
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 1.08, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(255,200,80,${0.25 + 0.15 * Math.sin(ts * 0.002)})`;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Event horizon — pure black circle
+    const ehGrad = ctx.createRadialGradient(-R*0.2, -R*0.2, 0, 0, 0, R);
+    ehGrad.addColorStop(0,   '#09040f');
+    ehGrad.addColorStop(0.7, '#03010a');
+    ehGrad.addColorStop(1,   '#000000');
+    ctx.beginPath();
+    ctx.arc(0, 0, R, 0, Math.PI * 2);
+    ctx.fillStyle = ehGrad;
+    ctx.fill();
+
+    // FRONT half of disk (renders in front of singularity)
+    drawDiskHalf(true);
+
+    // ── RELATIVISTIC JETS ──
+    const jetPulse = 0.4 + 0.6 * Math.abs(Math.sin(ts * 0.0008));
+    [[0, -1], [0, 1]].forEach(([dx, dy]) => {
+      const jg = ctx.createLinearGradient(dx * R * 0.3, dy * R, dx * R * 0.5, dy * (R + 130));
+      jg.addColorStop(0,   `rgba(160,80,255,${0.7 * jetPulse})`);
+      jg.addColorStop(0.5, `rgba(120,60,220,${0.35 * jetPulse})`);
+      jg.addColorStop(1,   'transparent');
+      ctx.beginPath();
+      ctx.moveTo(-8, dy * R * 0.9);
+      ctx.quadraticCurveTo(dx * 12, dy * (R + 65), 0, dy * (R + 130));
+      ctx.quadraticCurveTo(-dx * 12, dy * (R + 65), 8, dy * R * 0.9);
+      ctx.fillStyle = jg;
+      ctx.fill();
+    });
+
+    ctx.restore();
+
+    requestAnimationFrame(drawFrame);
+  }
+
+  // color lerp helper
+  function lerpColor(a, b, t) {
+    const pa = parseRgba(a), pb = parseRgba(b);
+    const r = pa[0] + (pb[0]-pa[0]) * t;
+    const g = pa[1] + (pb[1]-pa[1]) * t;
+    const bl= pa[2] + (pb[2]-pa[2]) * t;
+    const al= pa[3] + (pb[3]-pa[3]) * t;
+    return `rgba(${Math.round(r)},${Math.round(g)},${Math.round(bl)},${al.toFixed(3)})`;
+  }
+  function parseRgba(s) {
+    const m = s.match(/[\d.]+/g);
+    return m ? [+m[0],+m[1],+m[2],m[3]!==undefined?+m[3]:1] : [0,0,0,0];
+  }
+
+  // wait for DOM to size up
+  setTimeout(() => {
+    resize();
+    window.addEventListener('resize', resize);
+    requestAnimationFrame(drawFrame);
+  }, 50);
+})();
+
+/* ═══════════════════ INTRO CSS STARS ═══════════════════ */
+(function buildIntroStars() {
+  const container = document.getElementById('introStars');
+  const colors = ['#ffffff','#a78bfa','#f5c842','#93c5fd','#ffc8dd','#e8eeff'];
+  // tiny twinkling dots — lots of them
+  for (let i = 0; i < 160; i++) {
+    const el = document.createElement('div');
+    el.className = 'intro-star';
+    const c = colors[Math.floor(Math.random() * colors.length)];
+    const big = Math.random() > 0.88;
+    const r = big ? (1.5 + Math.random()) : (0.4 + Math.random() * 0.8);
+    el.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      width:${r*2}px; height:${r*2}px;
+      --d:${2+Math.random()*4}s;
+      --dl:${Math.random()*5}s;
+      --lo:${0.08+Math.random()*0.15};
+      --hi:${0.5+Math.random()*0.5};
+      --sc:${1.2+Math.random()*1.2};
+      ${big ? `--c:${c}; box-shadow:0 0 ${Math.floor(3+Math.random()*5)}px 1px ${c};` : ''}
+      background:${c};
+    `;
+    if (big) el.classList.add('glow');
+    container.appendChild(el);
+  }
+  // a few large bright star crosses (4-pointed)
+  const crossPositions = [
+    {x:15,y:20},{x:82,y:15},{x:60,y:75},{x:25,y:65},{x:90,y:55},{x:48,y:88},{x:8,y:48}
+  ];
+  crossPositions.forEach(({x,y}) => {
+    const size = 3 + Math.random() * 4;
+    const c = colors[Math.floor(Math.random() * colors.length)];
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('width', size*6); svg.setAttribute('height', size*6);
+    svg.setAttribute('viewBox', `0 0 ${size*6} ${size*6}`);
+    svg.style.cssText = `
+      position:absolute; left:${x}%; top:${y}%;
+      transform:translate(-50%,-50%);
+      z-index:1; pointer-events:none;
+      animation:iStarTwinkle ${2.5+Math.random()*3}s ease-in-out infinite;
+      animation-delay:${Math.random()*4}s;
+      --lo:0.2; --hi:1; --sc:1;
+    `;
+    const cx = size*3, cy = size*3;
+    // horizontal + vertical arms
+    [`M${cx} ${cy-size*2.5} L${cx} ${cy+size*2.5}`,
+     `M${cx-size*2.5} ${cy} L${cx+size*2.5} ${cy}`,
+     `M${cx-size*1.2} ${cy-size*1.2} L${cx+size*1.2} ${cy+size*1.2}`,
+     `M${cx+size*1.2} ${cy-size*1.2} L${cx-size*1.2} ${cy+size*1.2}`
+    ].forEach((d,i) => {
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d',d);
+      path.setAttribute('stroke', c);
+      path.setAttribute('stroke-width', i<2 ? '1.2':'0.6');
+      path.setAttribute('stroke-linecap','round');
+      path.setAttribute('fill','none');
+      path.setAttribute('opacity', i<2 ? '0.9':'0.4');
+      svg.appendChild(path);
+    });
+    // center dot
+    const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    dot.setAttribute('cx',cx); dot.setAttribute('cy',cy); dot.setAttribute('r',size*0.5);
+    dot.setAttribute('fill',c);
+    svg.appendChild(dot);
+    container.appendChild(svg);
+  });
+})();
+
+/* ═══════════════════ STARFIELD ═══════════════════ */
+const cvs = document.getElementById('canvas-bg');
+const ctx = cvs.getContext('2d');
+let W, H, stars = [], shooters = [];
+
+function resize() {
+  W = cvs.width  = window.innerWidth;
+  H = cvs.height = window.innerHeight;
+  buildStars();
+}
+
+function buildStars() {
+  stars = [];
+  const count = Math.floor((W * H) / 1800);
+  for (let i = 0; i < count; i++) {
+    const rand = Math.random();
+    stars.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: rand > 0.94 ? 2 : rand > 0.80 ? 1.2 : rand > 0.60 ? 0.7 : 0.35,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.3 + Math.random() * 1.8,
+      hue: rand > 0.88 ? '#a78bfa' : rand > 0.76 ? '#f5c842' : rand > 0.65 ? '#93c5fd' : rand > 0.55 ? '#ffc8dd' : '#e8eeff'
+    });
+  }
+}
+
+function mkShooter() {
+  const side = Math.random() < 0.5;
+  return {
+    x: side ? -100 : W * 0.2 + Math.random() * W * 0.5,
+    y: side ? Math.random() * H * 0.4 : -20,
+    len: 80 + Math.random() * 80,
+    angle: side ? (Math.PI / 6) : (Math.PI / 4 + Math.random() * 0.3),
+    speed: 5 + Math.random() * 6,
+    life: 0, maxLife: 0.6 + Math.random() * 0.6,
+    progress: 0
+  };
+}
+
+let lastShot = 0;
+
+function frame(ts) {
+  ctx.clearRect(0, 0, W, H);
+
+  // draw stars
+  stars.forEach(s => {
+    const a = 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(ts * 0.001 * s.speed + s.phase));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.hue;
+    ctx.globalAlpha = a;
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+
+  // shooting stars
+  if (ts - lastShot > 2800 + Math.random() * 3000) {
+    shooters.push(mkShooter());
+    lastShot = ts;
+  }
+  shooters = shooters.filter(s => s.life < s.maxLife);
+  shooters.forEach(s => {
+    s.life += 0.016;
+    s.progress = s.life / s.maxLife;
+    const ax = s.x + Math.cos(s.angle) * s.progress * 400;
+    const ay = s.y + Math.sin(s.angle) * s.progress * 400;
+    const bx = ax - Math.cos(s.angle) * s.len;
+    const by = ay - Math.sin(s.angle) * s.len;
+    const g = ctx.createLinearGradient(bx, by, ax, ay);
+    g.addColorStop(0, 'transparent');
+    g.addColorStop(0.6, 'rgba(255,255,255,0.8)');
+    g.addColorStop(1, 'transparent');
+    ctx.beginPath();
+    ctx.moveTo(bx, by);
+    ctx.lineTo(ax, ay);
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 1.2;
+    ctx.globalAlpha = 1 - s.progress;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  });
+
+  requestAnimationFrame(frame);
+}
+
+resize();
+window.addEventListener('resize', resize);
+requestAnimationFrame(frame);
+
+/* ═══════════════════ CONFETTI ═══════════════════ */
+const GLYPHS = ['⭐','✨','🌟','💫','🌠','❄️','🪐','💜'];
+
+function spawnConfetti() {
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    el.textContent = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+    const dur = 3.5 + Math.random() * 3;
+    el.style.cssText = `
+      left:${Math.random()*96}vw;
+      top:-30px;
+      font-size:${0.7 + Math.random() * 0.9}rem;
+      animation-duration:${dur}s;
+      animation-delay:${Math.random() * 1.8}s;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 2) * 1000);
+  }
+}
+
+/* ═══════════════════ OPEN LETTER ═══════════════════ */
+let opened = false;
+
+function openLetter() {
+  if (opened) return;
+  opened = true;
+
+  const btn = document.getElementById('openBtn');
+  btn.classList.add('pressed');
+
+  setTimeout(() => {
+    const intro = document.getElementById('intro');
+    intro.classList.add('fade-out');
+    setTimeout(() => {
+      intro.style.display = 'none';
+      const page = document.getElementById('page');
+      page.classList.add('visible');
+      spawnConfetti();
+      revealOnScroll();
+      window.addEventListener('scroll', revealOnScroll);
+      // Also trigger immediate reveals
+      setTimeout(revealOnScroll, 100);
+    }, 800);
+  }, 350);
+}
+
+/* ═══════════════════ SCROLL REVEAL ═══════════════════ */
+function revealOnScroll() {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight - 40) {
+      el.classList.add('visible');
+    }
+  });
+}
+
+/* ═══════════════════ INTRO PHOTO UPLOAD ═══════════════════ */
+function pickIntroPhoto() {
+  document.getElementById('introPhotoInput').click();
+}
+
+function loadIntroPhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const frame = document.getElementById('introPhotoFrame');
+  const hint  = document.getElementById('introPhotoHint');
+  const reader = new FileReader();
+  reader.onload = ev => {
+    hint.style.display = 'none';
+    // remove old img if any
+    const old = frame.querySelector('img');
+    if (old) old.remove();
+    const img = document.createElement('img');
+    img.src = ev.target.result;
+    img.alt = 'Foto Lana';
+    frame.appendChild(img);
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ═══════════════════ PHOTO UPLOAD (legacy kept) ═══════════════════ */
+function pickPhoto(idx) {
+  const el = document.getElementById('file' + idx);
+  if (el) el.click();
+}
+
+function loadPhoto(e, idx) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const slot = document.getElementById('slot' + idx);
+  if (!slot) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    slot.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = ev.target.result;
+    img.alt = 'Memory';
+    img.onclick = () => { pickPhoto(idx); };
+    img.style.cursor = 'pointer';
+    slot.appendChild(img);
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.id = 'file' + idx;
+    inp.accept = 'image/*';
+    inp.style.display = 'none';
+    inp.onchange = ev2 => loadPhoto(ev2, idx);
+    slot.appendChild(inp);
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ═══════════════════ PLANET OF MEMORIES ═══════════════════ */
+/* Messages shown when tapping a planet */
+const POM_MESSAGES = [
+  "✦ First orbit, forever in gravity ✦",
+  "🌹 This memory has its own gravity",
+  "🌊 Deep waters, deeper memories",
+  "⭐ Golden light never fades",
+  "💫 Some stars never stop shining",
+  "🔮 The future is already beautiful"
+];
+
+function pomPlanetClick(wrap, id, idx) {
+  // Don't trigger if clicking upload hint
+  const x = event.clientX, y = event.clientY;
+
+  // Ripple
+  const ripple = document.createElement('div');
+  ripple.className = 'pom-click-ripple';
+  ripple.style.left = x + 'px';
+  ripple.style.top  = y + 'px';
+  document.body.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 800);
+
+  // Message popup
+  const msg = document.createElement('div');
+  msg.className = 'pom-click-msg';
+  msg.style.left = x + 'px';
+  msg.style.top  = y + 'px';
+  msg.textContent = POM_MESSAGES[idx] || '✦ A memory shining bright ✦';
+  document.body.appendChild(msg);
+  setTimeout(() => msg.remove(), 2400);
+}
+
+/* Scatter mini star dots in galaxy field */
+(function initPomGalaxy() {
+  const field = document.getElementById('pomGalaxyField');
+  if (!field) return;
+
+  const starColors = [
+    'rgba(167,139,250,VAL)',
+    'rgba(232,119,154,VAL)',
+    'rgba(147,197,253,VAL)',
+    'rgba(245,200,66,VAL)',
+    'rgba(255,255,255,VAL)'
+  ];
+
+  for (let i = 0; i < 80; i++) {
+    const el    = document.createElement('div');
+    const size  = 0.8 + Math.random() * 2.5;
+    const color = starColors[Math.floor(Math.random() * starColors.length)];
+    const dur   = 2 + Math.random() * 5;
+    const dl    = Math.random() * 6;
+    const lo    = 0.1 + Math.random() * 0.2;
+    const hi    = 0.5 + Math.random() * 0.5;
+
+    el.className = 'pom-star';
+    el.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      background:${color.replace('VAL','0.8')};
+      box-shadow:0 0 ${size*3}px ${color.replace('VAL','0.5')};
+      --ps-dur:${dur}s;
+      --ps-dl:${dl}s;
+      --ps-lo:${lo};
+      --ps-hi:${hi};
+    `;
+    field.appendChild(el);
+  }
+})();
+
+/* ═══════════════════ ROCKET LAUNCH (periodic) ═══════════════════ */
+function launchRocket() {
+  const el = document.createElement('div');
+  el.textContent = '🚀';
+  el.style.cssText = `
+    position:fixed; z-index:3; pointer-events:none;
+    font-size:1.4rem; left:${10+Math.random()*60}vw; bottom:-40px;
+    transition: bottom 4s cubic-bezier(.2,1,.4,1), opacity 4s ease;
+  `;
+  document.body.appendChild(el);
+  setTimeout(() => {
+    el.style.bottom = '110vh';
+    el.style.opacity = '0';
+  }, 50);
+  setTimeout(() => el.remove(), 4500);
+}
+
+setInterval(launchRocket, 8000);
+setTimeout(launchRocket, 2000);
+
+/* ═══════════════════ METEOR SHOWER ═══════════════════ */
+function spawnMeteor() {
+  const cvsBg = document.getElementById('canvas-bg');
+  const W = window.innerWidth, H = window.innerHeight;
+
+  // random start from top edge or left edge
+  const fromTop = Math.random() > 0.4;
+  const x0 = fromTop ? Math.random() * W * 0.8 : -20;
+  const y0 = fromTop ? -10 : Math.random() * H * 0.4;
+
+  // angle: diagonal down-right
+  const angle = (Math.PI / 5) + (Math.random() - 0.5) * 0.4;
+  const speed = 380 + Math.random() * 280; // px/s
+  const length = 60 + Math.random() * 80;
+  const duration = (length + 500) / speed * 1000;
+
+  const meteor = document.createElement('canvas');
+  meteor.className = 'meteor';
+  meteor.width  = length + 4;
+  meteor.height = 4;
+  const mctx = meteor.getContext('2d');
+  const mg = mctx.createLinearGradient(0, 2, length, 2);
+  mg.addColorStop(0, 'transparent');
+  mg.addColorStop(0.6, 'rgba(255,255,255,0.7)');
+  mg.addColorStop(1, 'rgba(200,180,255,0.95)');
+  mctx.beginPath();
+  mctx.moveTo(0, 2);
+  mctx.lineTo(length, 2);
+  mctx.strokeStyle = mg;
+  mctx.lineWidth = 1.5;
+  mctx.stroke();
+  // head glow
+  mctx.beginPath();
+  mctx.arc(length, 2, 2, 0, Math.PI * 2);
+  mctx.fillStyle = 'rgba(255,255,255,0.9)';
+  mctx.fill();
+
+  meteor.style.cssText = `
+    position:fixed; pointer-events:none; z-index:2;
+    transform-origin: right center;
+    transform: rotate(${angle}rad) translate(0,0);
+    left: ${x0}px; top: ${y0}px;
+    opacity:1;
+    transition: left ${duration}ms linear, top ${duration}ms linear, opacity ${duration * 0.3}ms ease ${duration * 0.7}ms;
+  `;
+  document.body.appendChild(meteor);
+
+  const dx = Math.cos(angle) * (speed * duration / 1000);
+  const dy = Math.sin(angle) * (speed * duration / 1000);
+
+  setTimeout(() => {
+    meteor.style.left = (x0 + dx) + 'px';
+    meteor.style.top  = (y0 + dy) + 'px';
+    meteor.style.opacity = '0';
+  }, 20);
+
+  setTimeout(() => meteor.remove(), duration + 200);
+}
+
+// Spawn meteors periodically — more frequent than shooting stars
+setInterval(() => { if (Math.random() > 0.3) spawnMeteor(); }, 1800);
+setTimeout(spawnMeteor, 600);
+setTimeout(spawnMeteor, 1400);
+
+/* ═══════════════════ FLOATING STAR PARTICLES ═══════════════════ */
+(function spawnFloatingParticles() {
+  const colors = ['rgba(167,139,250,VAR)','rgba(232,119,154,VAR)','rgba(147,197,253,VAR)','rgba(245,200,66,VAR)','rgba(232,238,255,VAR)'];
+  const page = document.getElementById('page');
+
+  function makeParticle() {
+    const el = document.createElement('div');
+    const c = colors[Math.floor(Math.random() * colors.length)];
+    const size = 1 + Math.random() * 2.5;
+    const x = Math.random() * 100;
+    const startY = 20 + Math.random() * 70; // within page area
+    const dur = 8 + Math.random() * 14;
+    const delay = Math.random() * 6;
+    const driftX = (Math.random() - 0.5) * 40;
+
+    el.style.cssText = `
+      position:fixed;
+      left:${x}vw;
+      top:${startY}vh;
+      width:${size}px; height:${size}px;
+      border-radius:50%;
+      background:${c.replace('VAR','0.7')};
+      box-shadow: 0 0 ${size*3}px ${c.replace('VAR','0.5')};
+      pointer-events:none;
+      z-index:1;
+      animation: particleDrift ${dur}s ease-in-out ${delay}s infinite;
+    `;
+    document.body.appendChild(el);
+
+    // inject keyframe if not done yet
+    if (!document.getElementById('particle-drift-kf')) {
+      const style = document.createElement('style');
+      style.id = 'particle-drift-kf';
+      style.textContent = `
+        @keyframes particleDrift {
+          0%   { transform:translateY(0)   translateX(0)   opacity:0; opacity:0; }
+          10%  { opacity:1; }
+          50%  { transform:translateY(-30px) translateX(${driftX}px); }
+          90%  { opacity:0.6; }
+          100% { transform:translateY(-60px) translateX(0); opacity:0; }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    setTimeout(() => el.remove(), (dur + delay) * 1000 + 2000);
+  }
+
+  // spawn a batch and keep refreshing
+  for (let i = 0; i < 18; i++) setTimeout(makeParticle, i * 400);
+  setInterval(makeParticle, 2200);
+})();
+</script>
+</body>
+</html>
